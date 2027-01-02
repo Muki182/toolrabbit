@@ -4,7 +4,7 @@
 
 ### Project overview
 
-工具兔 (ToolRabbit) is a single-file static website (`index.html`) providing 20+ client-side browser tools (JSON formatter, password generator, Base64, etc.). No build system, no package manager, no backend.
+工具兔 (ToolRabbit) is a single-file static website (`index.html`) providing 20+ client-side browser tools (JSON formatter, password generator, Base64, etc.). The site has no build step or backend. npm is used only for browser tests.
 
 ### Running the development server
 
@@ -18,7 +18,8 @@ Open `http://localhost:8080/` in a browser. All tools run entirely client-side.
 ### Lint / Test / Build
 
 - **No build step** — the site is a single `index.html` file served as-is.
-- **No automated tests** — validate changes by opening the site in a browser and manually testing the affected tool(s).
+- **Browser tests** — with Node.js 24, run `npm ci --ignore-scripts`, `npx playwright install chromium`, then `npm test`. The tests serve `index.html` on a temporary loopback port. To use an installed Chrome instead, set `PW_CHANNEL=chrome` and skip the browser download.
+- Manually check affected tools that the browser tests do not cover.
 - **No linter configured** — use standard HTML/CSS/JS best practices.
 
 ### Deployment
